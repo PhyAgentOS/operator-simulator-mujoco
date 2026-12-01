@@ -1,8 +1,35 @@
-[English](README.md) | 中文
+# mujoco_sim
 
 [English](README.md) | [简体中文](README_zh.md)
 
-# mujoco_sim
+## 节点接口与接线
+
+推进 MuJoCo 场景，接收动作并产生仿真观测。最小图输出本体状态和仿真状态，其他数据流由场景与传感器配置启用。
+
+| 运行入口 | 输入 | 输出 | 常见上游类型 | 常见下游类型 |
+| --- | --- | --- | --- | --- |
+| `mujoco_sim` | `tick`, `action`, `action/*`, `locomotion_command`, `sim_command` | `proprio_state`, `sim_status`, `pose_set`, 场景配置的传感器输出 | 控制器 / 策略 | 策略 / 显示节点 / 状态估计 |
+
+命令定义 · [pyproject.toml](pyproject.toml) (`mujoco_sim`)
+
+端口定义 · [handlers.py](src/mujoco_sim/handlers.py) · [main.py](src/mujoco_sim/main.py) · [observations.py](src/mujoco_sim/observations.py) · [runtime.py](src/mujoco_sim/runtime.py) · [sensors.py](src/mujoco_sim/sensors.py)
+
+示例接线
+
+- [examples/minimal/dataflow.yaml](examples/minimal/dataflow.yaml) — `dora/timer/millis/20` → `mujoco/tick`
+
+### Endpoint 注册与 Tool 映射
+
+本仓节点通过 Dora 端口接入，未注册 Forge ToolEndpoint。
+
+### 版本适用范围
+
+| 分支 | 运行环境 | 对应版本源码 |
+| --- | --- | --- |
+| `master` | Forge 2.x | [pyproject.toml](pyproject.toml) · [接口实现](src/mujoco_sim/main.py) |
+| `stable/1.x` | Forge 1.x | [pyproject.toml](https://github.com/PhyAgentOS/operator-simulator-mujoco/blob/0a84a1a81807b467338e696032a38b084cb35747/pyproject.toml) · [接口实现](https://github.com/PhyAgentOS/operator-simulator-mujoco/blob/0a84a1a81807b467338e696032a38b084cb35747/src/mujoco_sim/main.py) |
+
+默认分支的传感器指南列出了可选仿真传感器输出。场景配置与运行时应采用同一版本线。
 
 ## BREAKING CHANGE：Forge 2.x / Dora 1.x 迁移
 
