@@ -1,8 +1,35 @@
-[English](README.md) | [中文](README_zh.md)
+# MuJoCo simulator
 
 [English](README.md) | [简体中文](README_zh.md)
 
-# MuJoCo simulator
+## Node interfaces and wiring
+
+Step a MuJoCo scene, accept robot actions and publish simulated observations. The minimal graph exposes robot and simulator state; scene and sensor configuration enables extra streams.
+
+| Entry point | Inputs | Outputs | Typical upstream | Typical downstream |
+| --- | --- | --- | --- | --- |
+| `mujoco_sim` | `tick`, `action`, `action/*`, `locomotion_command`, `sim_command` | `proprio_state`, `sim_status`, `pose_set`, scene-defined sensor outputs | controller / policy | policy / viewer / estimation |
+
+Declared commands · [pyproject.toml](pyproject.toml) (`mujoco_sim`)
+
+Port definitions · [handlers.py](src/mujoco_sim/handlers.py) · [main.py](src/mujoco_sim/main.py) · [observations.py](src/mujoco_sim/observations.py) · [runtime.py](src/mujoco_sim/runtime.py) · [sensors.py](src/mujoco_sim/sensors.py)
+
+Example connections
+
+- [examples/minimal/dataflow.yaml](examples/minimal/dataflow.yaml) — `dora/timer/millis/20` → `mujoco/tick`
+
+### Endpoints and Tool bindings
+
+This node has no Forge ToolEndpoint registration. Its Dora ports are the integration surface.
+
+### Version lines
+
+| Branch | Runtime family | Source for this line |
+| --- | --- | --- |
+| `master` | Forge 2.x | [pyproject.toml](pyproject.toml) · [interface](src/mujoco_sim/main.py) |
+| `stable/1.x` | Forge 1.x | [pyproject.toml](https://github.com/PhyAgentOS/operator-simulator-mujoco/blob/0a84a1a81807b467338e696032a38b084cb35747/pyproject.toml) · [interface](https://github.com/PhyAgentOS/operator-simulator-mujoco/blob/0a84a1a81807b467338e696032a38b084cb35747/src/mujoco_sim/main.py) |
+
+Optional simulated sensor streams are documented in the default branch’s sensor guide. Each version line has its own scene configuration and runtime.
 
 ## BREAKING CHANGE: Forge 2.x / Dora 1.x migration
 
